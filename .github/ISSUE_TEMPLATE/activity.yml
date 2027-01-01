@@ -1,32 +1,36 @@
-name: Жаңа жұмыс түрі · Новый вид работы · New activity
+name: Жаңа жұмыс түрі / Новый вид работы / New activity
 description: Журналда жоқ жұмыс түрін ұсыныңыз. Бағдарлама жазуды білу қажет емес.
 title: "Activity: "
+labels: [activity]
 body:
   - type: markdown
     attributes:
       value: |
         Бұл бет баршаға ашық. Оқушының немесе ата-ананың аты-жөнін жазбаңыз.
-        Страница видна всем. Не указывайте имена учеников и родителей.
+        Страница открыта для всех. Не указывайте имена учеников и родителей.
         This page is public. Please leave out names of students and parents.
   - type: input
     id: name
     attributes:
-      label: Атауы · Название · Name
-      placeholder: "Мысалы: Тұрмыстық жағдайды тексеру"
+      label: Атауы / Название / Name
+      placeholder: "Мысалы: Кәсіби бағдар беру"
     validations:
       required: true
   - type: dropdown
-    id: area
+    id: section
     attributes:
-      label: Бағыты · Направление · Category
+      label: Жылдық жоспар бөлімі / Раздел годового плана / Section of the annual plan
       options:
-        - Кеңес беру · Консультации · Counselling
-        - Алдын алу · Профилактика · Prevention
-        - Әлеуметтік көмек · Социальная помощь · Social support
-        - Отбасымен жұмыс · Работа с семьёй · Family engagement
+        - I. Әлеуметтік паспорттау / Социальная паспортизация / Social profile
+        - II. Балалық шақтың құқығын қорғау / Охрана прав детства / Children's rights
+        - III. Есепте тұрған оқушылармен жұмыс / Работа с учащимися на учёте / Registered students
+        - IV. Ұжыммен және ұйымдармен жұмыс / Взаимодействие / Cooperation
+        - V. Ата-аналармен жұмыс / Работа с родителями / Parents
+        - VI. Диагностика және талдау / Диагностика и анализ / Assessment
+        - Білмеймін / Не знаю / Not sure
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: Бұл жұмысты қаншалықты жиі жасайсыз және есепте қалай көрсетесіз? · Как часто и как отражаете в отчёте? · How often, and how do you report it?
+      label: Қаншалықты жиі жасайсыз, есепте қалай көрсетесіз? / Как часто и как отражаете в отчёте? / How often, and how do you report it?

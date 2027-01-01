@@ -1,94 +1,79 @@
 # Social Pedagogue Assistant
 
-Әлеуметтік педагогке арналған қазақ, орыс және ағылшын тілдеріндегі электрондық журнал. Құрал бір айдағы немесе тоқсандағы кеңес беру, алдын алу, әлеуметтік көмек және отбасымен жұмыс нәтижелерін жинақтап, дайын Word есебін береді.
+**English** | [Қазақша](README.kk.md) | [Русский](README.ru.md)
 
-**ҚАЗ · РУС · EN** — Тілді ауыстырғанда жазбалар мен таңдалған сүзгілер өзгермейді. Тіл таңдауы осы браузерде сақталады.
+An open, offline journal for school social pedagogues. It records activities, compares them with the annual plan and writes Word reports in Kazakh, Russian and English. It never asks for a name, and nothing leaves the browser.
 
-**[Balnur Sydyk](https://github.com/balymmmsn-netizen)** — жоба идеясының авторы әрі жобаны жүргізуші. Мектептер мен әлеуметтік қызметтердегі пилоттық жобаларды үйлестіруге дайынмын. [Бірлескен жұмысты талқылау](#collaboration)
+**[Open the journal](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)** or [download it as one file](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/releases/latest/download/social-pedagogue-assistant.html) for a computer without internet.
 
-[Русский](#русский) · [English](#english) · [Pilot proposal](#collaboration)
+[![Tests](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/actions/workflows/test.yml/badge.svg)](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/actions/workflows/test.yml)
 
-## Жұмысты бастау
+![Overview with the school-year strip, totals by category and progress against the plan](docs/images/overview-en.png)
 
-1. Жоба архивін толық ашып, `index.html` файлын браузерде іске қосыңыз. Қосымша бағдарлама немесе API кілті керек емес.
-2. Алғашқы экранда алдыңғы айға арналған **18 үлгі жазба** бар. «Өз журналымды ашу» түймесін басыңыз. Үлгілер жеке журналға көшірілмейді.
-3. «Жазба қосу» терезесінде күнді, бағытты, жұмыс түрін, қатысушылар тобын және санын енгізіңіз. Әр кездесуді бір рет тіркеңіз.
-4. «Журнал» бөлімінде ай, бағыт және топ бойынша сүзгі қолданыңыз. Қарындаш белгісі арқылы жазбаны түзетуге немесе жоюға болады.
-5. «Есеп» бөлімінде таңдалған айдағы барлық жазба есепке алынады. Тоқсандық немесе жылдық есеп үшін «Тоқсан / кезең» түймесін басып, екі күнді енгізіңіз. «Word файлы» түймесі есепті DOCX құжаты етіп жүктейді. Мәтінді көшіруге немесе басып шығару терезесі арқылы A4 форматындағы PDF сақтауға да болады.
-6. «Деректер» бөлімінен JSON көшірмесін сақтаңыз. Оны қалпына келтіру бұрынғы жазбалардың барлығын алмастырады. Алдымен бұрынғы көшірмені бөлек сақтаңыз.
+## The problem it solves
 
-**Мысал.** 12 оқушы екі кездесуге де қатысса, есепте 2 жұмыс және 24 қатысу көрсетіледі. Бірегей оқушылар санын бұл журнал есептемейді.
+Every school social pedagogue in Kazakhstan keeps an annual work plan in a form set by [Order No. 130](https://adilet.zan.kz/rus/docs/V2000020317), and then has to show what was done. This journal keeps the plan and the record of the work in one place. A quarterly report becomes a download instead of a recount.
 
-## Деректерді сақтау
+## What it does
 
-- Журнал оқушы аты-жөнін, ЖСН-ін, мекенжайын немесе еркін мәтінді қабылдамайды. Жеке іс жүргізуге арналмаған.
-- Браузердегі деректер осы құрылғыда қалады. Сайтқа кіруге рұқсаты бар өзге браузерлерге автоматты түрде көшірілмейді.
-- Ортақ компьютерде басқа адамдарға қолжетімді браузер профилін қолданбаңыз. Жүктелген көшірмелер шифрланбайды. Шағын топтардың мәліметін бөлісерде құпиялылықты ескеріңіз.
-- Браузердің жадын тазалау кезінде жазбалар жойылуы мүмкін. Әсіресе файлды тікелей ашқанда сақтау тәртібі браузерге байланысты.
-- Кестені Excel-ге импорттау үшін CSV кодтамасын UTF-8, баған бөлгішін нүктелі үтір етіп таңдаңыз. Толық қалпына келтіруге JSON қажет.
-- Бұл жұмысқа арналған үлгі. Мектептің бекітілген есеп нысанына сәйкестігін өзіңіз тексеріңіз.
+- **Journal.** An entry is a date, an activity and a number of participants. Thirty activities draw on the official [duties of a social pedagogue](https://adilet.zan.kz/rus/docs/V090005750_), and each one shows [how to count it](docs/activities.md).
+- **School-year strip.** One control shows the whole year and selects a month, a quarter or the year. Quarter dates for 2026–2027 follow Order No. 213-НҚ and can be changed.
+- **Annual plan.** Targets by quarter under the six sections of the official form, with live progress. The plan downloads as a Word document in that form.
+- **Reports.** A month, a quarter, a school year or any dates, grouped by category or by plan section. Word, print, plain text and CSV.
+- **Offline.** It installs on a phone or computer and opens without internet. A single HTML file works from a USB stick.
+- **Three languages.** The same entries can be read and reported in Kazakh, Russian or English.
 
-## Русский
+<p><img src="docs/images/plan-en.png" width="74%" alt="Annual plan with targets and results by quarter"> <img src="docs/images/phone-en.png" width="24%" alt="The journal on a phone with the second quarter selected"></p>
 
-Я **Balnur Sydyk**, автор идеи. Веду проект и готова координировать пилот в школе или социальной службе, собрать отзывы специалистов и представить руководителю предложения по внедрению. [Предложить сотрудничество](#collaboration)
+## Private by design
 
-Переключатель **ҚАЗ · РУС · EN** меняет язык интерфейса, отчёта и CSV. Ваши записи и выбранные фильтры сохраняются. Язык запоминается в этом браузере.
+- There are no free-text fields, so there is nowhere to type a child's name, an ID number or a diagnosis.
+- The page forbids itself to contact any server (`connect-src 'none'`). There are no accounts, cookies, analytics or external fonts.
+- Entries stay in the browser. Backups are files that only the user saves. They are not encrypted.
 
-Распакуйте архив, откройте `index.html` и выберите «РУС». Нажмите «Открыть мой журнал». Кнопка «Добавить» создаёт одну запись на мероприятие. Записи примера хранятся отдельно. В журнале доступны фильтры и экспорт CSV. В отчёте суммируются все участия за месяц, включая повторные. Для четверти, полугодия или года нажмите «Четверть / период» и укажите две даты. Кнопка «Файл Word» скачивает готовый отчёт в DOCX. Печать позволяет сохранить PDF.
+[Privacy and security](docs/privacy.md) explains what this protects against and what it does not.
 
-Данные остаются в этом профиле браузера. Сделайте резервную копию JSON перед переносом, очисткой или восстановлением журнала. Восстановление заменяет все записи. Не публикуйте экспортированные данные.
+## Status and limits
 
-## English
+Version 2 is a first public version. **No school has evaluated it yet.** The [pilot protocol](docs/pilot.md) describes how to do that with fictional data.
 
-Social Pedagogue Assistant is an offline activity journal for school social pedagogues. It supports Kazakh, Russian and English.
+- This is an independent project, not a system of the Ministry of Education. Check reports against the form your school uses.
+- Order No. 130 names the sections of the plan but not the activities. Placing activities in sections is our reading.
+- Attendance is not the number of people. The journal cannot tell one person from another, on purpose.
+- Automated checks cover accessibility. Testing with people who use screen readers is still to come.
 
-1. Unzip the project, open `index.html` and select **EN**. The first screen shows a sample month with 18 fictional entries.
-2. Choose **Open my journal** and then **Add entry**. Record the date, category, activity, group and number of participants. Enter each activity once.
-3. In **Journal**, filter by category and group. Select **CSV** to export the filtered rows. English CSV files use ISO dates (YYYY-MM-DD), UTF-8 and a semicolon separator.
-4. In **Report**, choose a month, or select **Quarter / period** and enter two dates. The report includes every entry in that period, with totals for each activity. Select **Word file** to download a DOCX document, **Copy report** to copy the text, or **Print** to save a PDF.
-5. In **Data**, download a JSON backup before clearing your browser or changing devices. Restoring a backup replaces all current entries.
+The [standards self-assessment](docs/standards.md) lists what is met, what is partly met and what is missing.
 
-If the same 12 students attend two sessions, the report shows two activities and total attendance of 24. Switching languages keeps all entries, the selected month and filters. Version 1 backups work in all three languages.
+## Documentation
 
-## Collaboration
+| | |
+| --- | --- |
+| [Activities and counting rules](docs/activities.md) | All activities in three languages, with codes and plan sections |
+| [Method](docs/method.md) | How totals, attendance and progress are calculated |
+| [Data format](docs/data-format.md) | Backup and CSV files, [JSON Schema](schema/journal.schema.json) |
+| [Privacy and security](docs/privacy.md) | What is stored, risks and advice |
+| [Accessibility](docs/accessibility.md) | Target, checks and known gaps |
+| [Standards](docs/standards.md) | Self-assessment against the Digital Public Goods Standard |
+| [Architecture](docs/architecture.md) | How the code is organised |
+| [Pilot protocol](docs/pilot.md) | How a school can evaluate the journal |
 
-I’m **[Balnur Sydyk](https://github.com/balymmmsn-netizen)**, the project initiator and maintainer. I work in school social pedagogy and have a background in social services. I’m open to coordinating pilots in education, social protection and digital public services.
+## Development
 
-If your team is adapting this journal, I can map the current workflow with frontline staff, agree on what to measure and prepare a short recommendation for the implementation lead.
-
-**A pilot to start with.** Three practitioners could compare their usual reporting method with the journal on two sets of fictional activities. I would track completion time, errors and requests for help. One question matters in both reports. Can the reader tell repeat attendance from the number of people reached?
-
-[Propose a pilot on GitHub Issues](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/issues/new?title=Pilot%20proposal). Describe the process you want to improve and one outcome you would like to measure. Issues are public. Please leave out personal details and real case files.
-
-Participation is optional. The [MIT License](LICENSE) applies whether or not we work together.
-
-## Developer guide
-
-The journal records aggregate attendance without collecting names or student IDs. There are no runtime dependencies, tracking scripts, API keys or backend services. A sample month uses fictional numbers. Browser storage is local and unencrypted.
-
-Open `index.html` directly or serve the project folder as static files. A stable local origin makes browser persistence more predictable. With Python 3 and Node.js 20 or newer installed, run the following from the project root.
+The app is plain HTML, CSS and JavaScript. It has no runtime dependencies and no build step. Node.js 22 or newer runs the tools.
 
 ```sh
-node --test
-python3 -m http.server 8080 --bind 127.0.0.1
+npm start               # http://127.0.0.1:8080
+npm test                # logic, translations, Word files, documentation
+npm install && npx playwright install
+npm run test:browser    # Chrome, Firefox, Safari engine and two phone sizes
 ```
 
-Then visit [the local application](http://127.0.0.1:8080/). No build step is required.
+You can also open `index.html` directly. See [CONTRIBUTING.md](CONTRIBUTING.md) to suggest an activity, improve a translation or change the code. No programming is needed for the first two.
 
-| Path | Purpose |
-| --- | --- |
-| `core.js` | Validation, month filtering, totals, trilingual catalogues, JSON and CSV |
-| `app.js` | Forms, demo isolation, editing, local persistence and reports |
-| `docx.js` | Word report written directly as a DOCX archive, without a library |
-| `style.css` | Responsive screen layouts and A4 print rules |
-| `core.test.js`, `docx.test.js` | Regression tests using the built-in Node.js test runner |
+## People
 
-One record represents one event with one audience category. Use “mixed” for mixed groups. The v1 backup contains a schema marker and a list of records. Each record stores a random row identifier, date, area index, activity index, audience index and attendance count. Keep catalogue indexes stable or create a migration before changing them.
+**[Balnur Sydyk](https://github.com/balymmmsn-netizen)** started the project and maintains it. She works as a social pedagogue in a school in Kazakhstan and has a background in social services. She is open to coordinating pilots in education, social protection and digital public services. [Propose a pilot](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/issues/new?template=pilot.yml).
 
-## Contributing
+Parts of the code and documentation were written with AI assistants. Commits name them, and automated tests check the result.
 
-You can suggest a missing activity or report a problem without writing code. See [CONTRIBUTING.md](CONTRIBUTING.md) in Kazakh, Russian and English, and [CHANGELOG.md](CHANGELOG.md) for what changed.
-
-Use fictional examples in issues and tests. Never attach a real journal, report, contact details or identifiable screenshots. Run `node --test` before opening a change. Check all three languages, small screens and the print layout.
-
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The Golos Text typeface is under the [SIL Open Font License](assets/fonts/OFL.txt). To cite the project, use [CITATION.cff](CITATION.cff).
