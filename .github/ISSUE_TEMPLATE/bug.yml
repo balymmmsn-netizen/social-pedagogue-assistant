@@ -1,0 +1,19 @@
+name: Қате туралы хабарлау · Ошибка · Bug
+description: Бірдеңе дұрыс істемесе, осында жазыңыз.
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Нақты журналды, есепті немесе оқушының деректерін тіркемеңіз. Не прикладывайте настоящий журнал или данные учеников. Never attach a real journal or student data.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Не істедіңіз және не болды? · Что вы сделали и что произошло? · What did you do and what happened?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Браузер мен құрылғы · Браузер и устройство · Browser and device
+      placeholder: "Chrome, Windows 11"

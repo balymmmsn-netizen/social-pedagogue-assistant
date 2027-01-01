@@ -70,12 +70,26 @@ const Journal = (() => {
     return records.filter(r=>r.date.startsWith(month)&&(area===''||r.area===Number(area))&&
       (audience===''||r.audience===Number(audience))).sort((a,b)=>b.date.localeCompare(a.date));
   }
+  // Both dates are included, so a quarter can be entered exactly as it is printed in the school calendar.
+  const isRange=(from,to)=>validDate(from)&&validDate(to)&&from<=to;
+  function range(records,from,to){
+    if(!isRange(from,to))throw Error('Invalid period');
+    return records.filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.date.localeCompare(a.date));
+  }
+  const monthEnd=month=>{
+    if(!isMonth(month))throw Error('Invalid month');
+    const [y,m]=month.split('-').map(Number);
+    return iso(new Date(y,m,0));
+  };
   function tally(records){
-    const stats=groups.map(()=>({events:0,count:0}));
+    const empty=()=>({events:0,count:0});
+    const stats=groups.map((_,area)=>({...empty(),types:types[area].map(empty)}));
     let count=0;
     for(const r of records){
-      stats[r.area].events++;
-      stats[r.area].count+=r.count;
+      for(const s of [stats[r.area],stats[r.area].types[r.type]]){
+        s.events++;
+        s.count+=r.count;
+      }
       count+=r.count;
     }
     return {events:records.length,count,stats};
@@ -97,6 +111,6 @@ const Journal = (() => {
       [12,0,2,0,1],[11,1,4,0,23],[10,2,2,1,3],[9,0,1,2,6],[8,0,0,1,1],[6,1,3,0,9],[5,2,1,0,4]
     ].map(([d,area,type,audience,count],i)=>({id:(i+1).toString(16).padStart(16,'0'),date:month+'-'+pad(d),area,type,audience,count}));
   }
-  return {schema,languages,languageIndex,columns,groups,audiences,types,pad,iso,display,validDate,shift,valid,pack,unpack,upsert,rows,tally,csv,demo};
+  return {schema,languages,languageIndex,columns,groups,audiences,types,pad,iso,display,validDate,shift,isRange,range,monthEnd,valid,pack,unpack,upsert,rows,tally,csv,demo};
 })();
 if(typeof module==='object') module.exports=Journal;
