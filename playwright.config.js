@@ -10,7 +10,8 @@ module.exports = defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
-  use: {baseURL: 'http://127.0.0.1:4173', locale: 'en-GB', timezoneId: 'Asia/Almaty', trace: 'on-first-retry'},
+  // The offline worker is tested on its own. In other tests it would only add background requests.
+  use: {baseURL: 'http://127.0.0.1:4173', locale: 'en-GB', timezoneId: 'Asia/Almaty', serviceWorkers: 'block', trace: 'on-first-retry'},
   webServer: {command: 'node tools/serve.mjs . 4173', url: 'http://127.0.0.1:4173/', reuseExistingServer: !process.env.CI},
   projects: [
     {name: 'chromium', use: {...devices['Desktop Chrome'], ...chrome}},

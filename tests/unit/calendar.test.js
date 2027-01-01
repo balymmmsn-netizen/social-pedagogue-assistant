@@ -75,3 +75,8 @@ test('work during a break belongs to the quarter before it', () => {
   const expected = {'2026-09-01': 0, '2026-10-28': 0, '2026-11-02': 1, '2027-01-05': 1, '2027-01-11': 2, '2027-03-25': 2, '2027-03-29': 3, '2027-07-15': 3};
   for (const [date, quarter] of Object.entries(expected)) assert.equal(Calendar.quarterOf(date, quarters), quarter, date);
 });
+
+test('only real dates get through from the page', () => {
+  assert.equal(Calendar.clean('2027-01-15'), '2027-01-15');
+  for (const text of ['', '2027-02-30', '1999-01-01', '2027-01', '"><b>', '2027-01-15"><b>', undefined]) assert.equal(Calendar.clean(text), '', text);
+});

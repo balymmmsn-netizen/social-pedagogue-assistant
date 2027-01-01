@@ -1,4 +1,4 @@
-/** Turns the state of the app into HTML. Every text comes from the locale files and the catalogue, never from user input. */
+/** Turns the state of the app into HTML. Every text comes from the locale files and the catalogue. Values in attributes are escaped. */
 'use strict';
 const Views = ((Catalogue, Calendar, Model, Reports) => {
   const paths = {
@@ -17,11 +17,13 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 
+  const escape = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+
   // data-key lets the app return the keyboard focus to the same control after the page is redrawn.
   function button(act, text, {style = 'button', glyph = '', value = '', label = '', pressed, disabled = false, extra = ''} = {}) {
     const attributes = [
-      `type="button" class="${style}" data-act="${act}" data-key="${act}:${value}"`,
-      value !== '' ? `data-value="${value}"` : '',
+      `type="button" class="${style}" data-act="${act}" data-key="${act}:${escape(value)}"`,
+      value !== '' ? `data-value="${escape(value)}"` : '',
       label ? `aria-label="${label}" title="${label}"` : '',
       pressed === undefined ? '' : `aria-pressed="${pressed}"`,
       disabled ? 'disabled' : '',
@@ -30,7 +32,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
     return `<button ${attributes.filter(Boolean).join(' ')}>${glyph ? icon(glyph) : ''}${text}</button>`;
   }
   const iconButton = (act, glyph, label, options = {}) => button(act, '', {style: 'icon-button', glyph, label, ...options});
-  const option = (value, text, selected) => `<option value="${value}"${value === selected ? ' selected' : ''}>${text}</option>`;
+  const option = (value, text, selected) => `<option value="${escape(value)}"${value === selected ? ' selected' : ''}>${text}</option>`;
   const dot = category => `<i class="dot ${category}" aria-hidden="true"></i>`;
   // Extra words for screen readers. They follow the visible text, so voice control users can say what they see.
   const spoken = text => `<span class="spoken">${text}</span>`;
@@ -125,8 +127,8 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
 
       const custom =
         period.kind === 'custom'
-          ? `<div class="custom"><label>${t('period.from')}<input type="date" id="from" data-key="from" value="${period.from}" min="2000-01-01" max="2099-12-31"></label>
-             <label>${t('period.to')}<input type="date" id="to" data-key="to" value="${period.to}" min="2000-01-01" max="2099-12-31"></label></div>`
+          ? `<div class="custom"><label>${t('period.from')}<input type="date" id="from" data-key="from" value="${escape(period.from)}" min="2000-01-01" max="2099-12-31"></label>
+             <label>${t('period.to')}<input type="date" id="to" data-key="to" value="${escape(period.to)}" min="2000-01-01" max="2099-12-31"></label></div>`
           : '';
       return `<section class="strip" aria-label="${t('period.choose')}">
         <div class="strip-head">${iconButton('year-step', 'previous', t('period.previousYear'), {value: -1, disabled: period.year <= 2000})}
@@ -348,8 +350,8 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
       const desk = Catalogue.isDesk(activity);
       return dialog(
         t(record ? 'editor.editTitle' : 'editor.newTitle'),
-        `${sample ? `<p>${t('editor.sampleNote')}</p>` : ''}<form id="entry" novalidate data-id="${record?.id || ''}">
-          <label>${t('journal.date')}<input name="date" type="date" value="${day}" required min="2000-01-01" max="2099-12-31"></label>
+        `${sample ? `<p>${t('editor.sampleNote')}</p>` : ''}<form id="entry" novalidate data-id="${escape(record?.id || '')}">
+          <label>${t('journal.date')}<input name="date" type="date" value="${escape(day)}" required min="2000-01-01" max="2099-12-31"></label>
           <label>${t('journal.activity')}<select name="activity" aria-describedby="rule" autofocus>${activityOptions(activity, record ? [] : recent)}</select></label>
           <p class="rule" id="rule">${rule(activity)}</p>
           <div class="two" id="people"${desk ? ' hidden' : ''}><label>${t('editor.participants')}<select name="group">${Catalogue.groups.map(item => option(item.id, item.label[code], group)).join('')}</select></label>
@@ -366,7 +368,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
       );
       return dialog(
         fixed ? name('activity', activity) : t('plan.add'),
-        `<form id="targets" novalidate>${fixed ? `<input type="hidden" name="activity" value="${activity}">` : `<label>${t('journal.activity')}<select name="activity">${activityOptions(activity)}</select></label>`}
+        `<form id="targets" novalidate>${fixed ? `<input type="hidden" name="activity" value="${escape(activity)}">` : `<label>${t('journal.activity')}<select name="activity">${activityOptions(activity)}</select></label>`}
           <p>${t('plan.dialogText')}</p><div class="four">${inputs.join('')}</div>${error}
           <div class="dialog-actions">${fixed && targets ? button('plan-remove', t('plan.removeTargets'), {style: 'link danger', value: activity}) : ''}${button('close', t('ui.cancel'))}<button class="button primary">${t('ui.save')}</button></div></form>`
       );
@@ -374,7 +376,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
 
     function dates({year, quarters, changed, official}) {
       const rows = quarters.map(
-        ([from, to], i) => `<fieldset><legend>${t('period.quarter', {n: i + 1})}</legend><label>${t('period.from')}<input type="date" name="from${i}" value="${from}"></label><label>${t('period.to')}<input type="date" name="to${i}" value="${to}"></label></fieldset>`
+        ([from, to], i) => `<fieldset><legend>${t('period.quarter', {n: i + 1})}</legend><label>${t('period.from')}<input type="date" name="from${i}" value="${escape(from)}"></label><label>${t('period.to')}<input type="date" name="to${i}" value="${escape(to)}"></label></fieldset>`
       );
       return dialog(
         `${t('period.dates')}, ${year}–${year + 1}`,

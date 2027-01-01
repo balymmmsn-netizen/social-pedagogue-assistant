@@ -27,6 +27,9 @@
   let language = I18n.language(I18n.codes.includes(Store.preferences.language) ? Store.preferences.language : browserLanguage || 'kk');
   let view = Views.views(language);
 
+  // Codes that return from the page are looked up, so the app only ever works with its own values.
+  const known = (kind, id) => Catalogue.find(kind, id)?.id || '';
+
   // ---- Derived data ----
 
   const journal = () => (state.sample ? sample : Store.journal);
@@ -244,12 +247,19 @@
 
   function submitEntry(form, more) {
     const {date, activity, group, count} = form.elements;
-    if (!Calendar.isDate(date.value)) return fail(language.t('editor.dateInvalid'), date);
+    const day = Calendar.clean(date.value);
+    if (!day) return fail(language.t('editor.dateInvalid'), date);
     const desk = Catalogue.isDesk(activity.value);
     const number = Number(count.value);
     if (!desk && !(Number.isInteger(number) && number >= 1 && number <= Model.limits.count))
       return fail(language.t('editor.countInvalid', {max: Model.limits.count}), count);
-    const record = {id: form.dataset.id || Model.newId(), date: date.value, activity: activity.value, group: desk ? null : group.value, count: desk ? 0 : number};
+    const record = {
+      id: Store.journal.records.find(({id}) => id === form.dataset.id)?.id || Model.newId(),
+      date: day,
+      activity: known('activity', activity.value),
+      group: desk ? null : known('group', group.value),
+      count: desk ? 0 : number,
+    };
     if (!save(Model.upsert(Store.journal, record), 'message.saved')) return undefined;
     const {from, to} = model().span;
     const visible = !state.sample && record.date >= from && record.date <= to;
@@ -263,7 +273,7 @@
   function submitTargets(form) {
     const values = [0, 1, 2, 3].map(i => Number(form.elements[`q${i}`].value || 0));
     if (values.some(n => !Number.isInteger(n) || n < 0 || n > Model.limits.target) || !Model.sum(values)) return fail(language.t('plan.invalid'), form.elements.q0);
-    if (save(Model.setTargets(Store.journal, state.period.year, form.elements.activity.value, values), 'message.planSaved')) {
+    if (save(Model.setTargets(Store.journal, state.period.year, known('activity', form.elements.activity.value), values), 'message.planSaved')) {
       if (state.sample) useOwn(state.period);
       close();
       render();
@@ -273,7 +283,7 @@
 
   function submitCalendar(form) {
     const {year} = state.period;
-    const quarters = [0, 1, 2, 3].map(i => [form.elements[`from${i}`].value, form.elements[`to${i}`].value]);
+    const quarters = [0, 1, 2, 3].map(i => ['from', 'to'].map(side => Calendar.clean(form.elements[side + i].value)));
     if (!Calendar.validQuarters(year, quarters)) return fail(language.t('period.datesInvalid'));
     if (save(Model.setCalendar(Store.journal, year, quarters), 'message.datesSaved')) {
       if (state.sample) useOwn(state.period);
@@ -314,7 +324,8 @@
   // ---- Actions of buttons, by data-act ----
 
   const actions = {
-    language(code) {
+    language(value) {
+      const code = I18n.codes.find(item => item === value);
       language = I18n.language(code);
       view = Views.views(language);
       Store.prefer({language: code});
@@ -340,7 +351,7 @@
       setPeriod({kind: 'custom', year: period.year, from: quarters[period.quarter][0], to: Calendar.breakAfter(period.quarter, quarters, period.year)[1]});
     },
     'open-category'(value) {
-      state.category = value;
+      state.category = known('category', value);
       location.hash = 'journal';
     },
     'reset-filters'() {
@@ -365,7 +376,7 @@
       render();
     },
     'group-by'(value) {
-      state.by = value;
+      state.by = value === 'section' ? 'section' : 'category';
       render();
     },
     word: () => download(fileName('report', 'docx'), Docx.build(Reports.toWord(model().report, language)), wordType),
@@ -382,7 +393,8 @@
       const records = Model.select(journal().records, {...model().span, ...filters});
       download(fileName('journal', 'csv'), Model.csv(records, strings, language.code, state.sample), 'text/csv;charset=utf-8');
     },
-    'plan-edit'(id) {
+    'plan-edit'(value) {
+      const id = known('activity', value);
       const targets = Store.journal.plans[state.period.year]?.[id];
       open(view.planEditor({activity: id || Catalogue.activities[0].id, targets, fixed: !!id}));
     },
@@ -473,13 +485,14 @@
       event.target.value = '';
       if (file) readBackup(file);
     } else if (id === 'category' || id === 'group') {
-      state[id] = value;
+      state[id] = known(id, value);
       render();
     } else if (id === 'from' || id === 'to') {
-      state.period = {...state.period, [id]: value};
+      const day = Calendar.clean(value);
+      state.period = {...state.period, [id]: day};
       const {from, to} = state.period;
       // A half-typed year would redraw the field under the user's hands, so wait for a complete date.
-      if (Calendar.isDate(value)) {
+      if (day) {
         if (Calendar.isRange(from, to)) state.period.year = Calendar.schoolYear(from);
         render();
       }
@@ -503,10 +516,10 @@
   // ---- Browser events ----
 
   function route() {
-    const page = location.hash.slice(1);
-    if (!pageNames.includes(page) && page !== '') return;
-    const changed = state.page !== (page || 'overview');
-    state.page = page || 'overview';
+    const page = pageNames.find(name => `#${name}` === (location.hash || '#overview'));
+    if (!page) return;
+    const changed = state.page !== page;
+    state.page = page;
     if (state.page === 'overview' || state.page === 'report') state.category = state.group = '';
     render({heading: changed});
   }

@@ -25,6 +25,13 @@ const Calendar = (() => {
     return iso(new Date(year, month - 1, day)) === value;
   }
 
+  /** Rebuilds a date from its numbers, so that nothing but a date can enter the journal. Anything else becomes ''. */
+  function clean(text) {
+    const [year, month, day] = String(text).split('-').map(Number);
+    const date = `${year}-${pad(month)}-${pad(day)}`;
+    return isDate(date) ? date : '';
+  }
+
   const isRange = (from, to) => isDate(from) && isDate(to) && from <= to;
 
   function addDays(date, days) {
@@ -78,7 +85,7 @@ const Calendar = (() => {
   }
 
   return {
-    pad, iso, today, isDate, isRange, addDays, monthRange, schoolYear, yearRange, yearMonths,
+    pad, iso, today, isDate, clean, isRange, addDays, monthRange, schoolYear, yearRange, yearMonths,
     isOfficial, quarters, validQuarters, quarterOf, breakAfter,
   };
 })();

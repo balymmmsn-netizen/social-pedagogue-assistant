@@ -3,6 +3,8 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {test, expect, act} = require('./helpers.js');
 
+test.use({serviceWorkers: 'allow'});
+
 test('the app opens without internet after the first visit', async ({page, context, browserName}) => {
   test.skip(browserName !== 'chromium', 'Playwright can take service workers offline only in Chromium');
   await page.goto('/');
