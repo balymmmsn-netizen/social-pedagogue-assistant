@@ -58,8 +58,39 @@ test('CSV exports localised text, sample marker and no row IDs',()=>{
   assert.match(C.csv([base],1),/Профилактика травли/);
   assert.throws(()=>C.csv([{...base,area:"=2+2"}]));
 });
-test('every activity in both languages can be exported',()=>{
-  C.types.forEach((items,area)=>items.forEach((pair,type)=>{
-    for(const lang of [0,1])assert.ok(C.csv([{...base,area,type}],lang).includes(pair[lang]));
+test('every activity in all three languages can be exported',()=>{
+  C.types.forEach((items,area)=>items.forEach((labels,type)=>{
+    for(const lang of C.languages.keys())assert.ok(C.csv([{...base,area,type}],lang).includes(labels[lang]));
   }));
+});
+test('language preferences preserve earlier choices and default to Kazakh',()=>{
+  assert.deepEqual(C.languages,['kk','ru','en']);
+  assert.deepEqual([null,'kk','ru','en','other'].map(C.languageIndex),[0,0,1,2,0]);
+  assert.throws(()=>C.csv(examples,3));
+});
+test('every category, activity and participant group has three labels',()=>{
+  for(const labels of [...C.groups,...C.audiences,...C.types.flat()]){
+    assert.equal(labels.length,3);
+    assert.ok(labels.every(s=>s.trim().length>0));
+    assert.match(labels[2],/^[A-Za-z ]+$/);
+  }
+  assert.deepEqual(C.columns.map(x=>x.length),[6,6,6]);
+});
+test('English CSV distinguishes sample and personal entries and uses ISO dates',()=>{
+  const text=C.csv([base],2,true);
+  assert.equal(text,'\uFEFF"Date";"Category";"Activity";"Group";"Attendance";"Source"\r\n"2026-12-27";"Prevention";"Bullying prevention";"Students";24;"Sample"\r\n');
+  assert.ok(C.csv([base],2).endsWith('24;"Journal"\r\n'));
+  assert.doesNotMatch(C.csv(examples,2,true),/[\p{Script=Cyrillic}]|undefined/u);
+  assert.equal(C.display('2026-12-01',2),'1 Dec 2026');
+  assert.equal(C.display('2026-12-01',1),'01.12.2026');
+});
+test('language changes preserve the v1 backup, attendance and filter results',()=>{
+  const old='{"schema":"social-pedagogue-assistant/1","records":[{"id":"0000000000000001","date":"2026-12-27","area":1,"type":0,"audience":0,"count":24}]}';
+  const entries=C.unpack(old);
+  for(const lang of [2,0,1,2]){
+    const rows=C.rows(entries,'2026-12','1','0');
+    assert.equal(C.tally(rows).count,24);
+    assert.ok(C.csv(rows,lang).includes(C.types[1][0][lang]));
+    assert.equal(C.pack(entries),old);
+  }
 });
