@@ -18,11 +18,17 @@ try{
 if(stored!==null)try{mine=C.unpack(stored);}catch{damaged=true;}
 const lastMonth=()=>mine.map(r=>r.date.slice(0,7)).sort().pop()||today().slice(0,7);
 let demo=stored===null, month=demo?exampleMonth:lastMonth(), page=0, area='',target='';
+// Report period: one month, or any two dates (a quarter, half-year or school year).
+let ranged=false, from='', to='';
 const t=(kk,ru,en)=>[kk,ru,en][lang];
 const names=()=>[t('Айлық шолу','Обзор','Overview'), t('Журнал','Журнал','Journal'),t('Есеп','Отчёт','Report'),t('Деректер','Данные','Data')];
 const months=()=>t('Қаңтар Ақпан Наурыз Сәуір Мамыр Маусым Шілде Тамыз Қыркүйек Қазан Қараша Желтоқсан','Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь','January February March April May June July August September October November December').split(' ');
 const period=()=>months()[Number(month.slice(-2))-1]+' '+month.slice(0,4);
 const results=(filter=false)=>C.rows(demo?sample:mine,month,filter?area:'',filter?target:'');
+const reportReady=()=>!ranged||C.isRange(from,to);
+const reportRows=()=>!ranged?results():reportReady()?C.range(demo?sample:mine,from,to):[];
+const reportSpan=()=>ranged?C.display(from,lang)+' – '+C.display(to,lang):period();
+const reportName=()=>(demo?'demo-':'')+'report-'+(ranged?from+'_'+to:month)+'-'+C.languages[lang];
 const paths={
  overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  journal:'M6 21h14V3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3Zm14-5H6a3 3 0 0 0-3 3M8 8h7m-7 4h5',
@@ -79,11 +85,11 @@ function sidebar(){
     <div class="lock">${icon('lock')}${t('Журнал осы браузерде сақталады','Журнал хранится в этом браузере','This journal is stored in this browser.')}</div></div></aside>`;
 }
 function top(){
-  const date=`<div class="date">${ib('prev',t('Өткен ай','Предыдущий месяц','Previous month'),month==='2000-01'?'disabled':'')}
+  const date=page===2&&ranged?'':`<div class="date">${ib('prev',t('Өткен ай','Предыдущий месяц','Previous month'),month==='2000-01'?'disabled':'')}
     ${btn('month',period(),'ic','calendar')}${ib('next',t('Келесі ай','Следующий месяц','Next month'),month==='2099-12'?'disabled':'')}</div>`;
-  const action=page===2?btn('print',t('Басып шығару','Печать','Print'),'btn green','print'):
+  const action=page===2?btn('print',t('Басып шығару','Печать','Print'),'btn green','print',reportReady()?'':'disabled'):
     btn('add',t('Жазба қосу','Добавить','Add entry'),'btn green','add',damaged?'disabled':'');
-  const title=[t('Айлық шолу','Обзор за месяц','Monthly overview'),t('Жұмыс журналы','Журнал работы','Activity journal'),t('Айлық есеп','Отчёт за месяц','Monthly report'),names()[3]][page];
+  const title=[t('Айлық шолу','Обзор за месяц','Monthly overview'),t('Жұмыс журналы','Журнал работы','Activity journal'),ranged?t('Кезең есебі','Отчёт за период','Period report'):t('Айлық есеп','Отчёт за месяц','Monthly report'),names()[3]][page];
   let out=`<div class="top split"><h1>${title}</h1>${page===3?'':`<div class="row">${date}${action}</div>`}</div>`;
   if(memory)out+=`<p class="banner">${t('Сақтау өшірулі. Бетті жаппас бұрын JSON көшірмесін жүктеңіз.','Хранилище недоступно. Скачайте JSON до закрытия страницы.','Storage is unavailable. Download a JSON backup before closing this page.')}</p>`;
   if(damaged)out+=`<p class="banner">${t('Журнал оқылмады. Бастапқы көшірмені «Деректер» бөлімінен сақтаңыз.','Журнал не читается. Сохраните оригинал в разделе «Данные».','Cannot read the journal. Save the original file from the Data tab.')}</p>`;
@@ -123,19 +129,50 @@ function journal(){
   ${btn('csv','CSV','btn','report',rows.length?'':'disabled')}</div>
   <div class="split head"><span>${t('Жазба саны','Записей','Entries')} · ${rows.length}</span>${area||target?btn('reset',t('Сүзгіні тазалау','Сбросить фильтры','Clear filters'),'link'):''}</div>${table(rows)}</section>`;
 }
-function report(){
-  const s=C.tally(results());
-  const row=(a,g)=>`<tr><td>${a}</td><td class="num">${g.events}</td><td class="num">${g.count}</td></tr>`;
-  const description=t(`Ай ішінде өткізілген жұмыс саны — ${s.events}. Жалпы қатысу саны — ${s.count}.`,`Число мероприятий за месяц — ${s.events}. Всего участий — ${s.count}.`,
-    `${s.events===1?'There was 1 activity':'There were '+s.events+' activities'} this month. Total attendance was ${s.count}.`);
-  return `<div class="row toolbar">${btn('copy',t('Мәтінді көшіру','Копировать текст','Copy report'))}${btn('csv',t('Айлық CSV','CSV за месяц','Monthly CSV'),'btn','report',s.events?'':'disabled')}</div>
-  <article class="box"><div class="pad">${demo?`<b>${t('ҮЛГІ ДЕРЕКТЕР','ПРИМЕР ДАННЫХ','SAMPLE DATA')}</b>`:''}<h2>${t('Әлеуметтік педагогтің айлық есебі','Ежемесячный отчёт социального педагога','Monthly report for the school social pedagogue')}</h2>
-  <b>${period()}</b><p class="print">${t('Мектеп','Школа','School')} __________________________________</p><p>${description}</p></div>
-  <table><thead><tr><th>${t('Жұмыс бағыты','Направление','Category')}</th><th class="num">${t('Жұмыс саны','Мероприятия','Activities')}</th><th class="num">${t('Қатысу саны','Участия','Attendance')}</th></tr></thead>
-  <tbody>${s.stats.map((g,i)=>row(C.groups[i][lang],g)).join('')}</tbody><tfoot>${row(t('Барлығы','Всего','Total'),s)}</tfoot></table>
-  <div class="pad"><small>${t('Әр жазба бір жұмыс ретінде есептеледі. Қатысу саны барлық жазба бойынша қосылады. ','Одна запись соответствует одному мероприятию. Участия суммируются по всем записям. ','Each entry counts as one activity. Attendance is summed across all entries. ')}${note()}</small>
-  <p class="print">${t('Әлеуметтік педагог','Социальный педагог','Social pedagogue')} ____________________ &nbsp; ${t('Қолы','Подпись','Signature')} __________</p></div></article>
+// One description of the report feeds the screen, the printed page and the Word file.
+function reportParts(){
+  const s=C.tally(reportRows()), cells=(label,g)=>[label,g.events,g.count];
+  return {
+    language:C.languages[lang],
+    sample:demo?t('ҮЛГІ ДЕРЕКТЕР','ПРИМЕР ДАННЫХ','SAMPLE DATA'):'',
+    title:ranged?t('Әлеуметтік педагогтің есебі','Отчёт социального педагога','Report of the school social pedagogue'):
+      t('Әлеуметтік педагогтің айлық есебі','Ежемесячный отчёт социального педагога','Monthly report for the school social pedagogue'),
+    period:reportSpan(),
+    summary:ranged?t(`Осы кезеңде өткізілген жұмыс саны — ${s.events}. Жалпы қатысу саны — ${s.count}.`,`Число мероприятий за период — ${s.events}. Всего участий — ${s.count}.`,
+      `${s.events===1?'There was 1 activity':'There were '+s.events+' activities'} in this period. Total attendance was ${s.count}.`):
+      t(`Ай ішінде өткізілген жұмыс саны — ${s.events}. Жалпы қатысу саны — ${s.count}.`,`Число мероприятий за месяц — ${s.events}. Всего участий — ${s.count}.`,
+      `${s.events===1?'There was 1 activity':'There were '+s.events+' activities'} this month. Total attendance was ${s.count}.`),
+    headers:[t('Жұмыс бағыты','Направление','Category'),t('Жұмыс саны','Мероприятия','Activities'),t('Қатысу саны','Участия','Attendance')],
+    groups:s.stats.map((g,i)=>({cells:cells(C.groups[i][lang],g),types:g.types.map((x,k)=>cells(C.types[i][k][lang],x)).filter(x=>x[1])})),
+    total:cells(t('Барлығы','Всего','Total'),s),
+    note:t('Әр жазба бір жұмыс ретінде есептеледі. Қатысу саны барлық жазба бойынша қосылады. ','Одна запись соответствует одному мероприятию. Участия суммируются по всем записям. ','Each entry counts as one activity. Attendance is summed across all entries. ')+note(),
+    school:t('Мектеп','Школа','School'),
+    signature:t('Әлеуметтік педагог','Социальный педагог','Social pedagogue'),
+    signed:t('Қолы','Подпись','Signature')
+  };
+}
+function reportBody(){
+  if(!reportReady())return `<div class="box empty">${icon('calendar')}<h3>${t('Кезең дұрыс таңдалмаған','Период указан неверно','Check the dates')}</h3>
+    <p>${t('Басталу күні аяқталу күнінен кеш болмауы керек.','Дата начала не должна быть позже даты окончания.','The start date must not be later than the end date.')}</p></div>`;
+  const r=reportParts();
+  const row=([label,events,count],style='')=>`<tr${style?` class="${style}"`:''}><td>${label}</td><td class="num">${events}</td><td class="num">${count}</td></tr>`;
+  return `<article class="box"><div class="pad">${r.sample?`<b>${r.sample}</b>`:''}<h2>${r.title}</h2>
+  <b>${r.period}</b><p class="print">${r.school} __________________________________</p><p>${r.summary}</p></div>
+  <table><thead><tr>${r.headers.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')}</tr></thead>
+  <tbody>${r.groups.map(g=>row(g.cells,'main')+g.types.map(x=>row(x,'sub')).join('')).join('')}</tbody><tfoot>${row(r.total)}</tfoot></table>
+  <div class="pad"><small>${r.note}</small>
+  <p class="print">${r.signature} ____________________ &nbsp; ${r.signed} __________</p></div></article>
   <p class="hint">${t('PDF алу үшін басып шығару терезесінде «PDF ретінде сақтау» тармағын таңдаңыз.','Для PDF выберите «Сохранить как PDF» в окне печати.','To save a PDF, choose “Save as PDF” in the print window.')}</p>`;
+}
+function report(){
+  const choice=(act,label,on)=>btn(act,label,'','',`aria-pressed="${on}"`);
+  const day=(id,label,value)=>`<label>${label}<input type="date" id="${id}" value="${value}" min="2000-01-01" max="2099-12-31"></label>`;
+  const ready=reportReady();
+  return `<div class="row toolbar"><div class="lang" role="group" aria-label="${t('Есеп кезеңі','Период отчёта','Report period')}">
+    ${choice('monthly',t('Бір ай','Месяц','Month'),!ranged)}${choice('ranged',t('Тоқсан / кезең','Четверть / период','Quarter / period'),ranged)}</div>
+  ${ranged?`<div class="row dates">${day('from',t('Басталуы','Начало','From'),from)}${day('to',t('Аяқталуы','Окончание','To'),to)}</div>`:''}
+  <div class="row exports">${btn('word',t('Word файлы','Файл Word','Word file'),'btn','report',ready?'':'disabled')}${btn('copy',t('Мәтінді көшіру','Копировать текст','Copy report'),'btn','',ready?'':'disabled')}${btn('csv','CSV','btn','report',reportRows().length?'':'disabled')}</div></div>
+  <div id="report">${reportBody()}</div>`;
 }
 function dataPage(){
   const box=(h,p,b)=>`<section class="box pad"><h2>${h}</h2><p>${p}</p><div class="row">${b}</div></section>`;
@@ -190,7 +227,7 @@ function help(){
   const text=[
     [t('Алғашқы жазба','Первая запись','Your first entry'),t('«Жазба қосу» батырмасын басыңыз. Күні мен жұмыс түрін таңдап, топтағы қатысушылар санын енгізіңіз. Әр кездесуді бір рет тіркеңіз.','Нажмите «Добавить». Выберите дату и вид работы. Укажите группу и число участников. Каждую встречу вносите один раз.','Select “Add entry”. Choose the date and activity, then enter the group and the number of participants. Record each activity once.')],
     [t('Қатысу саны','Число участий','Attendance'),t('Бір оқушы екі кездесуге келсе, бұл екі қатысу болып есептеледі. Журнал бірегей оқушылар санын анықтамайды.','Ученик, пришедший на две встречи, учитывается два раза. Система не подсчитывает уникальных учеников.','A student who attends two sessions counts twice. The journal does not track individual students.')],
-    [t('Есеп алу','Отчёт','Monthly reports'),t('Жоғарыдан айды таңдаңыз. «Есеп» бөлімінде айдың барлық жазбасы қамтылады. Журналдан сүзгіге сәйкес жолдарды CSV файлына жүктеуге болады.','Выберите месяц. Отчёт включает все записи за месяц. В журнале можно сохранить отфильтрованные строки в CSV.','Choose a month at the top. The Report tab includes all entries for that month. To export only the entries that match your filters, choose CSV in the Journal tab.')],
+    [t('Есеп алу','Отчёт','Reports'),t('«Есеп» бөлімінде бір айды немесе екі күннің арасын таңдаңыз. Тоқсанның басталу және аяқталу күндерін мектептің оқу жылы кестесінен алыңыз. «Word файлы» түймесі дайын құжатты жүктейді. Журналдан сүзгіге сәйкес жолдарды CSV файлына жүктеуге болады.','В разделе «Отчёт» выберите месяц или период между двумя датами. Даты четверти возьмите из школьного календаря. Кнопка «Файл Word» скачает готовый документ. В журнале можно сохранить отфильтрованные строки в CSV.','In the Report tab, choose a month or any two dates. Take the quarter dates from your school calendar. “Word file” downloads a finished document. To export only the entries that match your filters, choose CSV in the Journal tab.')],
     [t('Сақтық көшірме','Резервное копирование','Backups'),t('Басқа құрылғыға көшіру үшін «Деректер» бөлімінде JSON көшірмесін сақтап, оны жаңа құрылғыда қалпына келтіріңіз.','В разделе «Данные» сохраните копию JSON и восстановите её на другом устройстве.','To move your journal to another device, download a JSON backup from the Data tab and restore it on the new device.')]
   ];
   show(t('Нұсқаулық','Справка','Help'),text.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join('')+btn('close',t('Түсінікті','Понятно','Got it'),'btn green'));
@@ -231,6 +268,12 @@ $('#file').addEventListener('change',async e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.name==='area')$('select[name="type"]').innerHTML=options(C.types[Number(el.value)],0);
+  if(el.id==='from'||el.id==='to'){
+    if(el.id==='from')from=el.value;else to=el.value;
+    $('#report').innerHTML=reportBody();
+    for(const act of ['word','copy','print'])$('.top [data-act='+act+'],.toolbar [data-act='+act+']').disabled=!reportReady();
+    $('.toolbar [data-act=csv]').disabled=!reportRows().length;
+  }
   if(el.id==='area'||el.id==='target'){
     if(el.id==='area')area=el.value;else target=el.value;
     render();$('#'+el.id).focus();
@@ -284,9 +327,17 @@ document.addEventListener('click',e=>{
     case 'close':modal.close();break;
     case 'help':help();break;
     case 'reset':navigate(1);break;
+    case 'monthly':ranged=false;render();$('[data-act=monthly]').focus();break;
+    case 'ranged':
+      if(!from||!to){from=C.shift(month,-2)+'-01';to=C.monthEnd(month);}
+      ranged=true;render();$('[data-act=ranged]').focus();break;
+    case 'word':download(reportName()+'.docx',WordReport.build(reportParts()),'application/vnd.openxmlformats-officedocument.wordprocessingml.document');break;
     case 'print':window.print();break;
     case 'copy':copyReport();break;
-    case 'csv':download((demo?'demo-':'')+'journal-'+month+'-'+C.languages[lang]+'.csv',C.csv(results(page===1),lang,demo),'text/csv;charset=utf-8');break;
+    case 'csv':{
+      const name=page===2&&ranged?from+'_'+to:month;
+      download((demo?'demo-':'')+'journal-'+name+'-'+C.languages[lang]+'.csv',C.csv(page===2?reportRows():results(true),lang,demo),'text/csv;charset=utf-8');break;
+    }
     case 'backup':download('journal-'+today()+'.json',damaged?stored:C.pack(mine),'application/json');break;
     case 'restore':$('#file').click();break;
     case 'replace':replaceAll(pending);break;

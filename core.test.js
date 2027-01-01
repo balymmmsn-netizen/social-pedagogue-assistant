@@ -94,3 +94,28 @@ test('language changes preserve the v1 backup, attendance and filter results',()
     assert.equal(C.pack(entries),old);
   }
 });
+test('a period includes both of its dates and can cross a new year',()=>{
+  const list=['2026-11-01','2026-11-02','2026-12-28','2026-12-29','2027-01-10'].map((date,i)=>({...base,id:String(i).padStart(16,'0'),date}));
+  assert.deepEqual(C.range(list,'2026-11-02','2026-12-28').map(r=>r.date),['2026-12-28','2026-11-02']);
+  assert.equal(C.range(list,'2026-12-29','2027-01-10').length,2);
+  assert.equal(C.range(list,'2026-11-02','2026-11-02').length,1);
+  assert.deepEqual(C.range(list,'2025-09-01','2025-10-31'),[]);
+});
+test('rejects reversed, missing or impossible period dates',()=>{
+  for(const [from,to] of [['2026-12-02','2026-12-01'],['','2026-12-01'],['2026-12-01',''],['2026-02-30','2026-03-01'],[null,undefined]]){
+    assert.equal(C.isRange(from,to),false);
+    assert.throws(()=>C.range(examples,from,to));
+  }
+});
+test('month length is correct, including leap years',()=>{
+  assert.deepEqual(['2026-12','2027-02','2028-02','2027-04'].map(C.monthEnd),['2026-12-31','2027-02-28','2028-02-29','2027-04-30']);
+  assert.throws(()=>C.monthEnd('2026-13'));
+});
+test('activity totals add up to their category and a full month matches the month filter',()=>{
+  const s=C.tally(examples);
+  s.stats.forEach((g,area)=>{
+    assert.equal(g.types.length,C.types[area].length);
+    for(const key of ['events','count'])assert.equal(g.types.reduce((n,x)=>n+x[key],0),g[key]);
+  });
+  assert.deepEqual(C.range(examples,'2026-12-01',C.monthEnd('2026-12')),C.rows(examples,'2026-12'));
+});
