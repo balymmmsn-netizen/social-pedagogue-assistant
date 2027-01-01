@@ -1,6 +1,6 @@
 # Social Pedagogue Assistant
 
-Әлеуметтік педагогке арналған қазақ, орыс және ағылшын тілдеріндегі электрондық журнал. Құрал бір айдағы кеңес беру, алдын алу, әлеуметтік көмек және отбасымен жұмыс нәтижелерін жинақтайды.
+Әлеуметтік педагогке арналған қазақ, орыс және ағылшын тілдеріндегі электрондық журнал. Құрал бір айдағы немесе тоқсандағы кеңес беру, алдын алу, әлеуметтік көмек және отбасымен жұмыс нәтижелерін жинақтап, дайын Word есебін береді.
 
 **ҚАЗ · РУС · EN** — Тілді ауыстырғанда жазбалар мен таңдалған сүзгілер өзгермейді. Тіл таңдауы осы браузерде сақталады.
 
@@ -14,7 +14,7 @@
 2. Алғашқы экранда алдыңғы айға арналған **18 үлгі жазба** бар. «Өз журналымды ашу» түймесін басыңыз. Үлгілер жеке журналға көшірілмейді.
 3. «Жазба қосу» терезесінде күнді, бағытты, жұмыс түрін, қатысушылар тобын және санын енгізіңіз. Әр кездесуді бір рет тіркеңіз.
 4. «Журнал» бөлімінде ай, бағыт және топ бойынша сүзгі қолданыңыз. Қарындаш белгісі арқылы жазбаны түзетуге немесе жоюға болады.
-5. «Есеп» бөлімінде таңдалған айдағы барлық жазба есепке алынады. Мәтінді көшіріңіз немесе басып шығару терезесі арқылы A4 форматындағы PDF сақтаңыз.
+5. «Есеп» бөлімінде таңдалған айдағы барлық жазба есепке алынады. Тоқсандық немесе жылдық есеп үшін «Тоқсан / кезең» түймесін басып, екі күнді енгізіңіз. «Word файлы» түймесі есепті DOCX құжаты етіп жүктейді. Мәтінді көшіруге немесе басып шығару терезесі арқылы A4 форматындағы PDF сақтауға да болады.
 6. «Деректер» бөлімінен JSON көшірмесін сақтаңыз. Оны қалпына келтіру бұрынғы жазбалардың барлығын алмастырады. Алдымен бұрынғы көшірмені бөлек сақтаңыз.
 
 **Мысал.** 12 оқушы екі кездесуге де қатысса, есепте 2 жұмыс және 24 қатысу көрсетіледі. Бірегей оқушылар санын бұл журнал есептемейді.
@@ -34,7 +34,7 @@
 
 Переключатель **ҚАЗ · РУС · EN** меняет язык интерфейса, отчёта и CSV. Ваши записи и выбранные фильтры сохраняются. Язык запоминается в этом браузере.
 
-Распакуйте архив, откройте `index.html` и выберите «РУС». Нажмите «Открыть мой журнал». Кнопка «Добавить» создаёт одну запись на мероприятие. Записи примера хранятся отдельно. В журнале доступны фильтры и экспорт CSV. В отчёте суммируются все участия за месяц, включая повторные. Печать позволяет сохранить PDF.
+Распакуйте архив, откройте `index.html` и выберите «РУС». Нажмите «Открыть мой журнал». Кнопка «Добавить» создаёт одну запись на мероприятие. Записи примера хранятся отдельно. В журнале доступны фильтры и экспорт CSV. В отчёте суммируются все участия за месяц, включая повторные. Для четверти, полугодия или года нажмите «Четверть / период» и укажите две даты. Кнопка «Файл Word» скачивает готовый отчёт в DOCX. Печать позволяет сохранить PDF.
 
 Данные остаются в этом профиле браузера. Сделайте резервную копию JSON перед переносом, очисткой или восстановлением журнала. Восстановление заменяет все записи. Не публикуйте экспортированные данные.
 
@@ -45,7 +45,7 @@ Social Pedagogue Assistant is an offline activity journal for school social peda
 1. Unzip the project, open `index.html` and select **EN**. The first screen shows a sample month with 18 fictional entries.
 2. Choose **Open my journal** and then **Add entry**. Record the date, category, activity, group and number of participants. Enter each activity once.
 3. In **Journal**, filter by category and group. Select **CSV** to export the filtered rows. English CSV files use ISO dates (YYYY-MM-DD), UTF-8 and a semicolon separator.
-4. In **Report**, choose a month. The report includes every entry for that month. Select **Copy report** or **Print** to save a PDF.
+4. In **Report**, choose a month, or select **Quarter / period** and enter two dates. The report includes every entry in that period, with totals for each activity. Select **Word file** to download a DOCX document, **Copy report** to copy the text, or **Print** to save a PDF.
 5. In **Data**, download a JSON backup before clearing your browser or changing devices. Restoring a backup replaces all current entries.
 
 If the same 12 students attend two sessions, the report shows two activities and total attendance of 24. Switching languages keeps all entries, the selected month and filters. Version 1 backups work in all three languages.
@@ -79,13 +79,16 @@ Then visit [the local application](http://127.0.0.1:8080/). No build step is req
 | --- | --- |
 | `core.js` | Validation, month filtering, totals, trilingual catalogues, JSON and CSV |
 | `app.js` | Forms, demo isolation, editing, local persistence and reports |
+| `docx.js` | Word report written directly as a DOCX archive, without a library |
 | `style.css` | Responsive screen layouts and A4 print rules |
-| `core.test.js` | Regression tests using the built-in Node.js test runner |
+| `core.test.js`, `docx.test.js` | Regression tests using the built-in Node.js test runner |
 
 One record represents one event with one audience category. Use “mixed” for mixed groups. The v1 backup contains a schema marker and a list of records. Each record stores a random row identifier, date, area index, activity index, audience index and attendance count. Keep catalogue indexes stable or create a migration before changing them.
 
 ## Contributing
 
-Use fictional examples in issues and tests. Never attach a real journal, report, contact details or identifiable screenshots. For a bug report, state the browser, language, reproduction steps, expected result and observed result. Run `node --test` before opening a change. Check all three languages, small screens and the print layout.
+You can suggest a missing activity or report a problem without writing code. See [CONTRIBUTING.md](CONTRIBUTING.md) in Kazakh, Russian and English, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+
+Use fictional examples in issues and tests. Never attach a real journal, report, contact details or identifiable screenshots. Run `node --test` before opening a change. Check all three languages, small screens and the print layout.
 
 Released under the [MIT License](LICENSE).

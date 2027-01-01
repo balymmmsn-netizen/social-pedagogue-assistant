@@ -1,0 +1,32 @@
+name: Жаңа жұмыс түрі · Новый вид работы · New activity
+description: Журналда жоқ жұмыс түрін ұсыныңыз. Бағдарлама жазуды білу қажет емес.
+title: "Activity: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Бұл бет баршаға ашық. Оқушының немесе ата-ананың аты-жөнін жазбаңыз.
+        Страница видна всем. Не указывайте имена учеников и родителей.
+        This page is public. Please leave out names of students and parents.
+  - type: input
+    id: name
+    attributes:
+      label: Атауы · Название · Name
+      placeholder: "Мысалы: Тұрмыстық жағдайды тексеру"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Бағыты · Направление · Category
+      options:
+        - Кеңес беру · Консультации · Counselling
+        - Алдын алу · Профилактика · Prevention
+        - Әлеуметтік көмек · Социальная помощь · Social support
+        - Отбасымен жұмыс · Работа с семьёй · Family engagement
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Бұл жұмысты қаншалықты жиі жасайсыз және есепте қалай көрсетесіз? · Как часто и как отражаете в отчёте? · How often, and how do you report it?
