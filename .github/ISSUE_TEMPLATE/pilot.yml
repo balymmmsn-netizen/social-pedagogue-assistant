@@ -1,0 +1,26 @@
+name: Сынақ жобасы / Пилот / Pilot
+description: Мектепте немесе қызметте сынақ өткізуді ұсыныңыз. Propose or report a pilot.
+title: "Pilot: "
+labels: [pilot]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сынақ тәртібі: [қазақша](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/blob/main/docs/pilot.kk.md), [in English](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/blob/main/docs/pilot.md).
+        Бұл бет баршаға ашық. Жеке деректерді жазбаңыз. This page is public. Please leave out personal details.
+  - type: input
+    id: place
+    attributes:
+      label: Мекеме түрі және өңір / Тип организации и регион / Kind of institution and region
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Нені жақсартқыңыз келеді және оны қалай өлшейсіз? / Что хотите улучшить и как измерите? / What should improve, and how will you measure it?
+    validations:
+      required: true
+  - type: input
+    id: people
+    attributes:
+      label: Неше адам қатыса алады? / Сколько человек может участвовать? / How many people can take part?

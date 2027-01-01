@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Social Pedagogue Assistant
+message: If you use this software in your work, please cite it.
+type: software
+version: 2.0.0
+date-released: 2027-01-02
+license: MIT
+url: https://balymmmsn-netizen.github.io/social-pedagogue-assistant/
+repository-code: https://github.com/balymmmsn-netizen/social-pedagogue-assistant
+abstract: >-
+  An open, offline activity journal for school social pedagogues in Kazakh, Russian and English.
+  It records work without personal data, compares it with the annual plan and writes Word reports.
+keywords: [social work, education, child protection, monitoring and evaluation, offline-first, privacy by design]
+authors:
+  - given-names: Balnur
+    family-names: Sydyk
+  - name: Social Pedagogue Assistant contributors
