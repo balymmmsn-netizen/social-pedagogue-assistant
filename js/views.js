@@ -335,7 +335,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
     function activityOptions(selected, recent = []) {
       const list = items => items.map(({id, label}) => option(id, label[code], selected)).join('');
       const used = recent.length
-        ? `<optgroup label="${t('editor.recent')}">${recent.map(id => `<option value="${id}">${name('activity', id)}</option>`).join('')}</optgroup>`
+        ? `<optgroup label="${t('editor.recent')}">${recent.map(id => option(id, name('activity', id))).join('')}</optgroup>`
         : '';
       return (
         used +
@@ -355,7 +355,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
           <label>${t('journal.activity')}<select name="activity" aria-describedby="rule" autofocus>${activityOptions(activity, record ? [] : recent)}</select></label>
           <p class="rule" id="rule">${rule(activity)}</p>
           <div class="two" id="people"${desk ? ' hidden' : ''}><label>${t('editor.participants')}<select name="group">${Catalogue.groups.map(item => option(item.id, item.label[code], group)).join('')}</select></label>
-            <label>${t('editor.count')}<input name="count" type="number" inputmode="numeric" min="1" max="99999" step="1" value="${count || ''}" aria-describedby="error"></label></div>
+            <label>${t('editor.count')}<input name="count" type="number" inputmode="numeric" min="1" max="99999" step="1" value="${escape(count || '')}" aria-describedby="error"></label></div>
           ${error}<div class="dialog-actions">${record ? button('ask-remove', t('ui.remove'), {style: 'link danger', value: record.id}) : button('save-more', t('editor.saveMore'), {style: 'link'})}
             ${button('close', t('ui.cancel'))}<button class="button primary">${t('ui.save')}</button></div></form>`
       );
@@ -364,7 +364,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
 
     function planEditor({activity, targets, fixed}) {
       const inputs = [0, 1, 2, 3].map(
-        i => `<label>${t('period.quarter', {n: i + 1})}<input name="q${i}" type="number" inputmode="numeric" min="0" max="999" step="1" value="${targets?.[i] || ''}" placeholder="0"></label>`
+        i => `<label>${t('period.quarter', {n: i + 1})}<input name="q${i}" type="number" inputmode="numeric" min="0" max="999" step="1" value="${escape(targets?.[i] || '')}" placeholder="0"></label>`
       );
       return dialog(
         fixed ? name('activity', activity) : t('plan.add'),
@@ -386,7 +386,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
     }
 
     const confirm = (title, text, actions) =>
-      dialog(title, `${text.map(line => `<p>${line}</p>`).join('')}<div class="dialog-actions">${button('close', t('ui.cancel'))}${actions}</div>`);
+      dialog(title, `${text.map(line => `<p>${escape(line)}</p>`).join('')}<div class="dialog-actions">${button('close', t('ui.cancel'))}${actions}</div>`);
 
     const help = () =>
       dialog(t('ui.help'), t('helpTopics').map(([title, text]) => `<h3>${title}</h3><p>${text}</p>`).join(''));
