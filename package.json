@@ -1,10 +1,34 @@
 {
   "name": "social-pedagogue-assistant",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Offline activity journal and reports for school social pedagogues in Kazakh, Russian and English",
-  "license": "MIT",
+  "description": "An open, offline activity journal, annual plan and Word reports for school social pedagogues in Kazakh, Russian and English",
+  "keywords": [
+    "social-work",
+    "education",
+    "child-protection",
+    "monitoring-and-evaluation",
+    "kazakhstan",
+    "offline-first",
+    "privacy"
+  ],
+  "homepage": "https://balymmmsn-netizen.github.io/social-pedagogue-assistant/",
   "repository": "github:balymmmsn-netizen/social-pedagogue-assistant",
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" }
+  "bugs": "https://github.com/balymmmsn-netizen/social-pedagogue-assistant/issues",
+  "author": "Balnur Sydyk",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs . 8080",
+    "test": "node --test",
+    "test:browser": "node tools/build.mjs && playwright test",
+    "build": "node tools/build.mjs",
+    "docs": "node tools/catalogue-docs.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
 }

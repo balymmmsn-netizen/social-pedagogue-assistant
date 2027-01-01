@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balymmmsn-netizen.github.io/social-pedagogue-assistant/schema/journal.schema.json",
+  "title": "Social Pedagogue Assistant journal, version 2",
+  "description": "A backup of one practitioner’s journal. It holds totals only. Extra fields are not allowed, so names and notes cannot be added.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "records",
+    "plans",
+    "calendars"
+  ],
+  "properties": {
+    "schema": {
+      "const": "social-pedagogue-assistant/2"
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 30000,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "plans": {
+      "type": "object",
+      "description": "Annual targets by the calendar year in which the school year starts.",
+      "propertyNames": {
+        "$ref": "#/$defs/year"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/activity"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/targets"
+        }
+      }
+    },
+    "calendars": {
+      "type": "object",
+      "description": "Quarter dates, kept only when the user has changed them.",
+      "propertyNames": {
+        "$ref": "#/$defs/year"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/date"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"
+    },
+    "year": {
+      "type": "string",
+      "pattern": "^(1999|20\\d{2})$"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 999
+      },
+      "description": "Targets for quarters 1 to 4. At least one is above zero.",
+      "contains": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "activity": {
+      "enum": [
+        "individual-counselling",
+        "group-counselling",
+        "registered-student",
+        "specialist-referral",
+        "bullying-prevention",
+        "online-safety",
+        "legal-literacy",
+        "safe-environment",
+        "substance-use-prevention",
+        "life-skills",
+        "attendance-support",
+        "school-meals",
+        "school-supplies",
+        "charity-drive",
+        "assistance-applications",
+        "guardianship-support",
+        "special-needs-support",
+        "parent-meeting",
+        "parent-workshop",
+        "family-meeting",
+        "home-visit",
+        "living-conditions",
+        "teacher-consultation",
+        "prevention-council",
+        "juvenile-police",
+        "public-services",
+        "social-profile",
+        "needs-assessment",
+        "survey",
+        "data-analysis"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "activity",
+        "group",
+        "count"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "Random number of the entry. It says nothing about a person."
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "activity": {
+          "$ref": "#/$defs/activity"
+        },
+        "group": {
+          "enum": [
+            "students",
+            "parents",
+            "teachers",
+            "specialists",
+            "mixed",
+            null
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999,
+          "description": "Number of participants. Zero only for desk work."
+        }
+      },
+      "if": {
+        "properties": {
+          "activity": {
+            "enum": [
+              "social-profile",
+              "data-analysis"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "group": {
+            "type": "null"
+          },
+          "count": {
+            "const": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "count": {
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}
