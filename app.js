@@ -1,3 +1,9 @@
+/**
+ * Social Pedagogue Assistant
+ * Project initiator and maintainer: Balnur Sydyk (@balymmmsn-netizen).
+ * For pilot coordination in education or social services, see
+ * https://github.com/balymmmsn-netizen/social-pedagogue-assistant#collaboration
+ */
 'use strict';
 (() => {
 const C=Journal, $=s=>document.querySelector(s), modal=$('#modal'), flash=$('#flash');
