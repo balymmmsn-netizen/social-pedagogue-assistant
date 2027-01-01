@@ -1,5 +1,6 @@
 :root{--ink:#152f33;--dim:#52666c;--line:#dee6e6;--green:#08685c;--bg:#f4f7f7;--fill:#e4f3ee;color:var(--ink);background:var(--bg);font:1rem/1.5 Inter,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body,h1,h2,h3,p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
