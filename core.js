@@ -2,19 +2,32 @@
 'use strict';
 const Journal = (() => {
   const schema = 'social-pedagogue-assistant/1';
+  // Column order for labels. Journal records never store translated strings.
+  const languages=['kk','ru','en'];
+  const languageIndex=code=>Math.max(0,languages.indexOf(code));
+  const columns=[
+    ['Күні','Бағыт','Жұмыс түрі','Топ','Қатысу саны','Дерек көзі'],
+    ['Дата','Направление','Вид работы','Группа','Участия','Источник'],
+    ['Date','Category','Activity','Group','Attendance','Source']
+  ];
   // Keep these positions stable for version 1 backup files.
-  const groups = [['Кеңес беру','Консультации'], ['Алдын алу','Профилактика'],
-    ['Әлеуметтік көмек','Социальная помощь'], ['Отбасымен жұмыс','Работа с семьёй']];
-  const audiences = [['Оқушылар','Ученики'],['Ата-аналар','Родители'],['Педагогтер','Педагоги'],['Аралас топ','Смешанная группа']];
+  const groups = [['Кеңес беру','Консультации','Counselling'], ['Алдын алу','Профилактика','Prevention'],
+    ['Әлеуметтік көмек','Социальная помощь','Social support'], ['Отбасымен жұмыс','Работа с семьёй','Family engagement']];
+  const audiences = [['Оқушылар','Ученики','Students'],['Ата-аналар','Родители','Parents'],['Педагогтер','Педагоги','Teachers'],['Аралас топ','Смешанная группа','Mixed group']];
   const types = [
-    [['Жеке кеңес','Индивидуальная консультация'],['Топтық кеңес','Групповая консультация'],['Маманға бағыттау','Направление к специалисту']],
-    [['Буллингтің алдын алу','Профилактика травли'],['Қауіпсіз интернет','Безопасный интернет'],['Құқықтық сауаттылық','Правовая грамотность'],['Сабаққа қатысуды қолдау','Поддержка посещаемости'],['Қауіпсіз орта','Безопасная среда']],
-    [['Ыстық тамақты ұйымдастыру','Организация горячего питания'],['Оқу құралдарымен қамту','Обеспечение учебными принадлежностями'],['Көмекке өтініш қабылдау','Приём заявлений на помощь'],['Қайырымдылық акциясы','Благотворительная акция']],
-    [['Ата-аналар жиналысы','Родительское собрание'],['Отбасымен кездесу','Встреча с семьёй'],['Үйге бару','Посещение на дому'],['Ата-аналарға арналған семинар','Семинар для родителей']]
+    [['Жеке кеңес','Индивидуальная консультация','Individual counselling'],['Топтық кеңес','Групповая консультация','Group counselling'],['Маманға бағыттау','Направление к специалисту','Specialist referral']],
+    [['Буллингтің алдын алу','Профилактика травли','Bullying prevention'],['Қауіпсіз интернет','Безопасный интернет','Online safety'],['Құқықтық сауаттылық','Правовая грамотность','Legal literacy'],['Сабаққа қатысуды қолдау','Поддержка посещаемости','School attendance support'],['Қауіпсіз орта','Безопасная среда','Safe school environment']],
+    [['Ыстық тамақты ұйымдастыру','Организация горячего питания','School meal coordination'],['Оқу құралдарымен қамту','Обеспечение учебными принадлежностями','School supplies'],['Көмекке өтініш қабылдау','Приём заявлений на помощь','Applications for assistance'],['Қайырымдылық акциясы','Благотворительная акция','Charity drive']],
+    [['Ата-аналар жиналысы','Родительское собрание','Parent meeting'],['Отбасымен кездесу','Встреча с семьёй','Family meeting'],['Үйге бару','Посещение на дому','Home visit'],['Ата-аналарға арналған семинар','Семинар для родителей','Parent workshop']]
   ];
   const pad = n => String(n).padStart(2,'0');
   const iso = d => [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
-  const display = date => date.split('-').reverse().join('.');
+  function display(date,lang=0){
+    if(languages[lang]!=='en')return date.split('-').reverse().join('.');
+    const [year,month,day]=date.split('-');
+    const shortMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+    return Number(day)+' '+shortMonths[Number(month)-1]+' '+year;
+  }
   const isMonth = s => typeof s==='string' && /^20\d{2}-(0[1-9]|1[0-2])$/.test(s);
   function validDate(date){
     if(typeof date!=='string' || !/^20\d{2}-\d\d-\d\d$/.test(date))return false;
@@ -68,12 +81,13 @@ const Journal = (() => {
     return {events:records.length,count,stats};
   }
   function csv(records,lang=0,demo=false){
-    const out=[lang?['Дата','Направление','Вид работы','Группа','Участия','Источник']:
-      ['Күні','Бағыт','Жұмыс түрі','Топ','Қатысу саны','Дерек көзі']];
+    if(!index(lang,languages))throw Error('Invalid language');
+    const out=[columns[lang]];
+    const source=(demo?['Үлгі','Пример','Sample']:['Журнал','Журнал','Journal'])[lang];
     for(const r of records){
       if(!valid(r))throw Error('Invalid record');
-      out.push([display(r.date),groups[r.area][lang],types[r.area][r.type][lang],audiences[r.audience][lang],
-        r.count,demo?['Үлгі','Пример'][lang]:'Журнал']);
+      out.push([languages[lang]==='en'?r.date:display(r.date,lang),groups[r.area][lang],types[r.area][r.type][lang],audiences[r.audience][lang],
+        r.count,source]);
     }
     return '\uFEFF'+out.map(row=>row.map(v=>typeof v==='number'?v:'"'+v.replace(/"/g,'""')+'"').join(';')).join('\r\n')+'\r\n';
   }
@@ -83,6 +97,6 @@ const Journal = (() => {
       [12,0,2,0,1],[11,1,4,0,23],[10,2,2,1,3],[9,0,1,2,6],[8,0,0,1,1],[6,1,3,0,9],[5,2,1,0,4]
     ].map(([d,area,type,audience,count],i)=>({id:(i+1).toString(16).padStart(16,'0'),date:month+'-'+pad(d),area,type,audience,count}));
   }
-  return {schema,groups,audiences,types,pad,iso,display,validDate,shift,valid,pack,unpack,upsert,rows,tally,csv,demo};
+  return {schema,languages,languageIndex,columns,groups,audiences,types,pad,iso,display,validDate,shift,valid,pack,unpack,upsert,rows,tally,csv,demo};
 })();
 if(typeof module==='object') module.exports=Journal;
