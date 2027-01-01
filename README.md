@@ -74,6 +74,6 @@ You can also open `index.html` directly. See [CONTRIBUTING.md](CONTRIBUTING.md) 
 
 **[Balnur Sydyk](https://github.com/balymmmsn-netizen)** started the project and maintains it. She works as a social pedagogue in a school in Kazakhstan and has a background in social services. She is open to coordinating pilots in education, social protection and digital public services. [Propose a pilot](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/issues/new?template=pilot.yml).
 
-Parts of the code and documentation were written with AI assistants. Commits name them, and automated tests check the result.
+The code and documentation were written with the help of AI assistants and are checked by automated tests.
 
 Released under the [MIT License](LICENSE). The Golos Text typeface is under the [SIL Open Font License](assets/fonts/OFL.txt). To cite the project, use [CITATION.cff](CITATION.cff).

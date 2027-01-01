@@ -55,7 +55,7 @@ Kazakh and Russian names follow the order. English names are our translation.
 | `charity-drive` | Қайырымдылық акциясы | Благотворительная акция | Charity drive | II | aid |
 | `assistance-applications` | Көмекке өтініш қабылдау | Приём заявлений на помощь | Applications for assistance | II | application |
 | `guardianship-support` | Қамқорлықтағы балаларды қолдау | Поддержка детей под опекой | Support for children in guardianship | II | person |
-| `special-needs-support` | Ерекше қажеттілігі бар балаларды қолдау | Поддержка детей с особыми потребностями | Support for children with special needs | II | person |
+| `special-needs-support` | Ерекше білім беру қажеттілігі бар балаларды қолдау | Поддержка детей с особыми образовательными потребностями | Support for children with special educational needs | II | person |
 
 ## Family engagement
 
@@ -76,7 +76,7 @@ Kazakh and Russian names follow the order. English names are our translation.
 | Code | Қазақша | Русский | English | Plan | Counted as |
 | --- | --- | --- | --- | --- | --- |
 | `teacher-consultation` | Педагогтермен кеңесу | Консультация для педагогов | Teacher consultation | IV | meeting |
-| `prevention-council` | Алдын алу кеңесі | Совет профилактики | Prevention council | IV | meeting |
+| `prevention-council` | Құқық бұзушылықтың алдын алу кеңесі | Совет профилактики | Prevention council | IV | meeting |
 | `juvenile-police` | Ювеналды полициямен жұмыс | Работа с ювенальной полицией | Work with juvenile police | IV | meeting |
 | `public-services` | Мемлекеттік органдармен және ұйымдармен жұмыс | Работа с госорганами и организациями | Work with public services and NGOs | IV | meeting |
 

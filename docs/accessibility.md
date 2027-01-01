@@ -20,7 +20,7 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/), level AA. This page say
 ## Known gaps
 
 - Nobody who uses a screen reader, a switch or voice control has tested the app yet. Automated rules find only part of the problems.
-- Few screen readers have a Kazakh voice. We do not know how well they read the Kazakh interface.
+- We have not checked how well screen readers read the Kazakh interface.
 - Printed pages and PDF files come from the browser. Their accessibility depends on the browser.
 
 If something is hard to use, please [tell us](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/issues/new?template=bug.yml). Accessibility problems are treated as bugs.

@@ -181,7 +181,7 @@ const Catalogue = (() => {
     activity('charity-drive', 'support', 'II', 'aid', 'Қайырымдылық акциясы', 'Благотворительная акция', 'Charity drive'),
     activity('assistance-applications', 'support', 'II', 'application', 'Көмекке өтініш қабылдау', 'Приём заявлений на помощь', 'Applications for assistance'),
     activity('guardianship-support', 'support', 'II', 'person', 'Қамқорлықтағы балаларды қолдау', 'Поддержка детей под опекой', 'Support for children in guardianship'),
-    activity('special-needs-support', 'support', 'II', 'person', 'Ерекше қажеттілігі бар балаларды қолдау', 'Поддержка детей с особыми потребностями', 'Support for children with special needs'),
+    activity('special-needs-support', 'support', 'II', 'person', 'Ерекше білім беру қажеттілігі бар балаларды қолдау', 'Поддержка детей с особыми образовательными потребностями', 'Support for children with special educational needs'),
 
     activity('parent-meeting', 'family', 'V', 'session', 'Ата-аналар жиналысы', 'Родительское собрание', 'Parent meeting'),
     activity('parent-workshop', 'family', 'V', 'session', 'Ата-аналарға арналған семинар', 'Семинар для родителей', 'Parent workshop'),
@@ -190,7 +190,7 @@ const Catalogue = (() => {
     activity('living-conditions', 'family', 'I', 'family', 'Тұрмыстық жағдайды зерттеу', 'Обследование жилищно-бытовых условий', 'Living conditions assessment'),
 
     activity('teacher-consultation', 'partnership', 'IV', 'meeting', 'Педагогтермен кеңесу', 'Консультация для педагогов', 'Teacher consultation'),
-    activity('prevention-council', 'partnership', 'IV', 'meeting', 'Алдын алу кеңесі', 'Совет профилактики', 'Prevention council'),
+    activity('prevention-council', 'partnership', 'IV', 'meeting', 'Құқық бұзушылықтың алдын алу кеңесі', 'Совет профилактики', 'Prevention council'),
     activity('juvenile-police', 'partnership', 'IV', 'meeting', 'Ювеналды полициямен жұмыс', 'Работа с ювенальной полицией', 'Work with juvenile police'),
     activity('public-services', 'partnership', 'IV', 'meeting', 'Мемлекеттік органдармен және ұйымдармен жұмыс', 'Работа с госорганами и организациями', 'Work with public services and NGOs'),
 
