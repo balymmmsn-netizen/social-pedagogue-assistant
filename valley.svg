@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 278" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="1" y2=".2"><stop stop-color="#0a524b"/><stop offset="1" stop-color="#0c6b60"/></linearGradient>
+  <linearGradient id="hill"><stop stop-color="#0a524b"/><stop offset=".8" stop-color="#238578"/></linearGradient>
+  <linearGradient id="foot"><stop stop-color="#0a524b"/><stop offset=".95" stop-color="#0a373b"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffedb3"/><stop offset="1" stop-color="#f6bc6b"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h510v278H0z"/>
+ <g opacity=".19" stroke="#9cdebc"><circle cx="409" cy="94" r="78"/><circle cx="409" cy="94" r="106"/><circle cx="409" cy="94" r="134"/></g>
+ <circle cx="409" cy="94" r="56" fill="url(#sun)"/>
+ <path stroke="#c0e7d4" stroke-linecap="round" stroke-width="2" d="M303 58q7-1 12 5 2-6 10-8m13 24q5-1 9 3 1-4 6-6m-63 8q5-1 8 3 2-4 7-6"/>
+ <path fill="#60bca4" d="M200 200l62-41 22 1 60-38 18 3 39-19 38 14 71-47v205H200z"/>
+ <path fill="#96d6b8" d="M344 122l18 3 39-19 38 14 71-47-61 57-44-12-50 23-15-4-59 30z"/>
+ <path fill="url(#hill)" d="M0 157q189 4 263 26t247-71v166H0z"/>
+ <path fill="#0d7165" d="M289 278c49-49 127-112 221-103v103Z"/>
+ <path fill="#3ca28a" d="M180 278c79-25 145-61 227-77 32-6 71-6 103-16v93H180Z"/>
+ <path fill="#c3deb0" d="M466 188c-106 17-111 33-83 39s47 17-12 51h-69c93-26 99-38 62-45s-17-34 102-45Z"/>
+ <path fill="url(#foot)" d="M0 207c163-9 252 22 315 71H0Z"/>
+ <path fill="#09534d" d="M346 278q112-55 164-50v50Z"/>
+ <path fill="#073b38" d="M497 140l-7 26h3l-9 21h4l-11 21h6l-11 21h52v-24l-12-24h3l-9-15h2zm-34 31-8 27h3l-10 21h5l-10 17h40l-12-20h5l-9-17h4zm-20 40-4 12h2l-6 10h3l-5 9h21l-6-10h2z"/>
+ <path fill="#073b38" d="M360 278q50-41 150-56v56Z"/>
+ <path d="M277 278c-2-29-12-55-28-82m30 81q-2-19 13-42" stroke="#5aaa87" stroke-width="2"/>
+ <path fill="#70b999" d="M260 217q-23 0-27-25 19 0 27 25m9 16q-6-24 7-31 4 19-7 31m1 10q-22-1-30-19 21 0 30 19m14 6q0-19 22-26-4 20-22 26m-9 13q-20 2-28-10 18-8 28 10m6 8q5-25 28-22-9 19-28 22"/>
+</svg>
