@@ -182,6 +182,7 @@
     installTitle: 'Install on your phone',
     installText: 'Once installed, the journal also opens without internet.',
     install: 'Install',
+    file: 'Download as one file for a computer without internet',
     installAndroid: 'Android: choose “Add to Home screen” in the browser menu.',
     installIos: 'iPhone: tap Share, then “Add to Home Screen”.',
     aboutTitle: 'About',

@@ -53,11 +53,13 @@ self.addEventListener('message', event => {
 
 self.addEventListener('fetch', event => {
   const {request} = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const path = request.url.split(/[?#]/)[0].replace(self.registration.scope, '');
+  const file = path === '' || path === 'index.html' ? './' : path;
+  // Everything else, such as the single-file download, loads as usual.
+  if (request.method !== 'GET' || !files.includes(file)) return;
   const answer = async () => {
     const cache = await caches.open(cacheName);
-    const saved = await cache.match(request.mode === 'navigate' ? './' : request, {ignoreSearch: true});
-    return saved || fetch(request);
+    return (await cache.match(file)) || fetch(request);
   };
   event.respondWith(answer());
 });

@@ -322,7 +322,7 @@ const Views = ((Catalogue, Calendar, Model, Reports) => {
           <div class="buttons">${button('backup', t('data.backup'), {style: 'button primary', disabled: !app.ownContent})}${button('restore', t('data.restore'))}${button('clear', t('data.clear'), {style: 'button danger', disabled: !app.ownContent && app.storage !== 'damaged'})}</div>`)}
         ${block(t('data.privacyTitle'), `<p>${t('data.privacyText')}</p>`)}
         ${block(t('data.sampleTitle'), `<p>${t('data.sampleText')}</p><div class="buttons">${app.sample ? button('own', ownLabel(app)) : button('sample', t('data.sampleOpen'))}</div>`)}
-        ${app.web ? block(t('data.installTitle'), `<p>${t('data.installText')}</p>${install}`) : ''}
+        ${app.web ? block(t('data.installTitle'), `<p>${t('data.installText')}</p>${install}<p><a class="link" href="download/social-pedagogue-assistant.html" download>${t('data.file')}</a></p>`) : ''}
         ${block(t('data.aboutTitle'), `<p>${t('data.aboutText')}</p><p class="hint">${t('data.version', {version: app.version})}, MIT. <a class="link" href="${app.repository}" rel="noopener">${t('data.source')}</a></p>`)}`;
     }
 

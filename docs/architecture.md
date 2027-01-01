@@ -1,6 +1,6 @@
 # Architecture
 
-A static web page with a local journal. There is no server and no build step, so a school can keep a copy that works for years.
+A static web page with a local journal. There is no server, and the website runs the files of this repository as they are. A school can keep a copy that works for years.
 
 ```mermaid
 flowchart LR
@@ -42,6 +42,7 @@ flowchart LR
 | `js/app.js` | State, buttons, forms, downloads |
 | `sw.js` | Keeps the app's own files for offline use |
 | `tools/` | Local server, single-file build, pictures, generated documentation |
+| `download/` | The whole app in one HTML file, made by `tools/build.mjs` |
 
 ## Decisions
 

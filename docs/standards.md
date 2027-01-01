@@ -27,7 +27,8 @@ The [Digital Public Goods Standard](https://digitalpublicgoods.net/standard) des
 | Automated tests on every change, in three browser engines | In place |
 | Static security analysis (CodeQL) and dependency updates (Dependabot) | In place |
 | No runtime dependencies; build tools pinned by a lock file, CI actions pinned by commit | In place |
-| Semantic versioning, changelog, releases with checksums | In place |
+| Semantic versioning and a changelog | In place |
+| Releases with a checksum | Prepared. A workflow attaches the files when the maintainer publishes a release. |
 | A private way to report security problems | In place once the maintainer turns on private reporting in the GitHub settings |
 | More than one person who reviews and merges changes | Missing |
 | Review of Kazakh, Russian and English texts by independent practitioners | Missing |

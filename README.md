@@ -4,7 +4,7 @@
 
 An open, offline journal for school social pedagogues. It records activities, compares them with the annual plan and writes Word reports in Kazakh, Russian and English. It never asks for a name, and nothing leaves the browser.
 
-**[Open the journal](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)** or [download it as one file](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/releases/latest/download/social-pedagogue-assistant.html) for a computer without internet.
+**[Open the journal](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)** in any browser. For a computer without internet, download it as one file from the Data page.
 
 [![Tests](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/actions/workflows/test.yml/badge.svg)](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/actions/workflows/test.yml)
 
@@ -59,11 +59,12 @@ The [standards self-assessment](docs/standards.md) lists what is met, what is pa
 
 ## Development
 
-The app is plain HTML, CSS and JavaScript. It has no runtime dependencies and no build step. Node.js 22 or newer runs the tools.
+The app is plain HTML, CSS and JavaScript. It has no runtime dependencies, and the website runs these files as they are. Node.js 22 or newer runs the tools.
 
 ```sh
 npm start               # http://127.0.0.1:8080
 npm test                # logic, translations, Word files, documentation
+npm run build           # refreshes the single-file version in download/
 npm install && npx playwright install
 npm run test:browser    # Chrome, Firefox, Safari engine and two phone sizes
 ```

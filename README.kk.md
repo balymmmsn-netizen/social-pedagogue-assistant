@@ -4,7 +4,9 @@
 
 Мектептің әлеуметтік педагогіне арналған ашық әрі тегін журнал. Ол жұмысты тіркейді, жылдық жоспармен салыстырады және Word есебін дайындайды. Аты-жөн сұралмайды, деректер браузерден шықпайды.
 
-**[Журналды ашу](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)** немесе интернеті жоқ компьютерге арналған [бір файлды жүктеп алу](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/releases/latest/download/social-pedagogue-assistant.html)
+**[Журналды ашу](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)**
+
+Интернеті жоқ компьютерге оны «Деректер» бөлімінен бір файл ретінде жүктеп алуға болады.
 
 ![Шолу беті: оқу жылы таспасы, бағыттар бойынша жұмыс саны, жоспардың орындалуы](docs/images/overview-kk.png)
 

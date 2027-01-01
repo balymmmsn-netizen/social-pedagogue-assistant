@@ -17,8 +17,17 @@ test('the app opens without internet after the first visit', async ({page, conte
   await context.setOffline(false);
 });
 
+test('the offline copy does not stand in for other pages of the site', async ({page, browserName}) => {
+  test.skip(browserName !== 'chromium', 'One engine is enough to check the rule');
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await page.goto('/download/social-pedagogue-assistant.html');
+  await expect(page.getByRole('heading', {name: 'This is a sample journal'})).toBeVisible();
+  await expect(page.locator('script[src]')).toHaveCount(0);
+});
+
 test('the single file works from a folder', async ({page}) => {
-  await page.goto(pathToFileURL(path.join(__dirname, '../../dist/social-pedagogue-assistant.html')).href);
+  await page.goto(pathToFileURL(path.join(__dirname, '../../download/social-pedagogue-assistant.html')).href);
   await expect(page.getByRole('heading', {name: 'This is a sample journal'})).toBeVisible();
   await act(page, 'own').click();
   await act(page, 'add').click();

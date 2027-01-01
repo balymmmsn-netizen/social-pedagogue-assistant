@@ -23,7 +23,7 @@
   "scripts": {
     "start": "node tools/serve.mjs . 8080",
     "test": "node --test",
-    "test:browser": "node tools/build.mjs && playwright test",
+    "test:browser": "playwright test",
     "build": "node tools/build.mjs",
     "docs": "node tools/catalogue-docs.mjs"
   },
