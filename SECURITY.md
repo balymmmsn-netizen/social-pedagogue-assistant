@@ -2,7 +2,7 @@
 
 ## Supported version
 
-The newest release receives fixes. The website always runs the newest version.
+The newest version receives fixes. The website always runs it.
 
 ## Report a problem
 

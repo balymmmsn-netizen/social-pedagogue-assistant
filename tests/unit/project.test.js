@@ -41,6 +41,11 @@ test('the list of activities in the documentation is up to date', async () => {
   assert.equal(read('docs/activities.md'), activityDocs(), 'run: npm run docs');
 });
 
+test('the single-file download is up to date', async () => {
+  const {singleFile, target} = await import('../../tools/build.mjs');
+  assert.ok(readFileSync(target, 'utf8') === (await singleFile()), 'run: npm run build');
+});
+
 test('the JSON Schema knows the same codes as the app', () => {
   const schema = JSON.parse(read('schema/journal.schema.json'));
   assert.equal(schema.properties.schema.const, Model.schema);

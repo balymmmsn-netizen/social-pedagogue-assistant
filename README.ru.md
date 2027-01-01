@@ -4,7 +4,9 @@
 
 Открытый и бесплатный журнал школьного социального педагога. Он учитывает работу, сравнивает её с годовым планом и готовит отчёты в Word. Имена не нужны, данные не покидают браузер.
 
-**[Открыть журнал](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)** или [скачать одним файлом](https://github.com/balymmmsn-netizen/social-pedagogue-assistant/releases/latest/download/social-pedagogue-assistant.html) для компьютера без интернета
+**[Открыть журнал](https://balymmmsn-netizen.github.io/social-pedagogue-assistant/)**
+
+Для компьютера без интернета его можно скачать одним файлом в разделе «Данные».
 
 ![Обзор: лента учебного года, мероприятия по направлениям, выполнение плана](docs/images/overview-ru.png)
 

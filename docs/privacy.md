@@ -29,7 +29,7 @@ The project has no server. The maintainers cannot see, restore or delete anyone'
 | The browser is cleared or the phone breaks | Save a backup once a week. The journal reminds you after ten new entries. |
 | Small numbers point to one person | See below |
 | A malicious browser extension | Use a browser profile without extensions you do not know |
-| A changed copy of the app | Open the official address or download the file from the releases page, where a checksum is published |
+| A changed copy of the app | Use only the official address or a file downloaded from it |
 
 **Small numbers.** "Home visit, 12 December, 2 participants" names nobody, but in a small village people may know whose home it was. Share monthly or quarterly totals, not the list of entries. Look at categories with one or two activities before you publish a report.
 

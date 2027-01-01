@@ -31,13 +31,15 @@ Interface texts are in `js/locales/`, one file per language. Names of activities
 
 ### Add a language
 
-Copy `js/locales/en.js`, translate it, and add the language code to `js/i18n.js`, `js/catalogue.js`, `index.html` and `sw.js`. The tests list what is still missing. Please name two people who can check the translation, at least one of them a practitioner.
+Copy `js/locales/en.js`, translate it, and add the language to `js/i18n.js`, `js/catalogue.js`, `index.html` and `sw.js`. Then run `npm run build` and `npm run docs`. The tests list what is still missing. Please name two people who can check the translation, at least one of them a practitioner.
 
 ### Change the code
 
-- The app has no runtime dependencies and no build step. Please keep it that way.
+- The app has no runtime dependencies and runs without a build. Please keep it that way.
 - Nothing may add a free-text field or a network request. These are the two promises the project makes about privacy.
 - Every change needs a test. Run `npm test` and `npm run test:browser`. To use an installed Chrome instead of downloading browsers, set `CHROME_PATH` and add `-- --project=chromium`.
+- After a change, run `npm run build`. It refreshes the single-file version in `download/`, and a test fails if you forget.
+- Installed copies update only when the version changes. Raise it in `package.json`, `package-lock.json`, `js/app.js`, `sw.js` and `CITATION.cff`, and describe the change in `CHANGELOG.md`.
 - Use fictional numbers in tests, examples and pictures. `node tools/images.mjs` redraws the pictures.
 - If you used an AI assistant, say so in the commit message.
 
